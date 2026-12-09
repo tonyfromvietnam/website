@@ -153,13 +153,13 @@ const NAV = [
   { label: "Built", href: "#work" },
   { label: "Recently", href: "#recent" },
   { label: "TikTok", href: "#tiktok" },
-  { label: "CHINH app", href: "/chinh-recovery" },
+  { label: "Nhịp app", href: "/nhip" },
 ];
 
 export default async function Home() {
   const brand = site.shortName || site.name || "Build the bridge";
   const [p] = projects;
-  // Live from CHINH when it's switched on, otherwise the example numbers in content/health.js
+  // Live from Nhịp when it's switched on, otherwise the example numbers in content/health.js
   const { today, last30, metrics, example, updated, avg30 } = await liveHealth();
   const scored = last30.filter((s) => s != null);
   const avg = avg30 ?? Math.round(scored.reduce((a, b) => a + b, 0) / Math.max(1, scored.length));
@@ -210,7 +210,7 @@ export default async function Home() {
             <Ring score={today.score} />
             <span className="rounded-[3px] border border-mint/30 bg-mint/[0.06] px-2.5 py-1 font-mono text-xs uppercase tracking-[0.1em] text-mint">{today.day}</span>
             <a href={p.href} className="inline-flex items-center gap-1.5 text-sm font-semibold text-mint hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint">
-              Open the CHINH app<Icon name="direct" className="h-4 w-4" />
+              Open the Nhịp app<Icon name="direct" className="h-4 w-4" />
             </a>
           </Tile>
 
@@ -293,7 +293,7 @@ export default async function Home() {
                 </li>
               ))}
             </ol>
-            <p className="mt-auto pt-5 font-mono text-[11px] text-muted">{example ? "Example data" : `Live · updated ${updatedLabel}`} · via CHINH</p>
+            <p className="mt-auto pt-5 font-mono text-[11px] text-muted">{example ? "Example data" : `Live · updated ${updatedLabel}`} · via Nhịp</p>
           </Tile>
 
           {/* Recently */}

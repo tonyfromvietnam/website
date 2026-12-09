@@ -1,8 +1,8 @@
-// The top ribbon shared with CHINH (chinh-recovery repo, src/components/Ribbon.jsx): signature logo on the
+// The top ribbon shared with Nhịp (nhip repo, src/components/Ribbon.jsx): signature logo on the
 // left, a Home / Health switch in the middle, the theme picker on the right. Keep the two in step.
 export const APPS = [
   { id: "home", label: "Home", href: "/" },
-  { id: "health", label: "Health", href: "/chinh-recovery" },
+  { id: "health", label: "Health", href: "/nhip" },
 ];
 
 export function Signature({ className = "" }) {

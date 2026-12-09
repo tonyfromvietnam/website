@@ -54,13 +54,13 @@ export const profile = { display: "Đinh Duy Chính", initials: "DC", threads: "
 
 export const projects = [
   {
-    slug: "chinh",
-    name: "CHINH",
+    slug: "nhip",
+    name: "Nhịp",
     kicker: "Recovery dashboard",
     summary:
       "Morning data from my strap becomes a recovery score, clear directions and an hour-by-hour plan, scored against my own 30-day baselines.",
-    href: "/chinh-recovery",
-    repo: "https://github.com/tonyfromvietnam/chinh-recovery",
+    href: "/nhip",
+    repo: "https://github.com/tonyfromvietnam/nhip",
     stack: ["React", "Tailwind", "Apple Health", "iOS Shortcuts"],
     steps: [
       { title: "Sync", text: "Helio Strap → Zepp → Apple Health. One Shortcut sends last night's HRV, resting HR and sleep." },
