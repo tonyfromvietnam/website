@@ -1,6 +1,6 @@
-// CHINH is built and hosted from its own repo on Vercel; serve it at /chinh-recovery here.
+// Nhịp is built and hosted from its own repo on Vercel; serve it at /nhip here.
 // Its build is served from the root, so its files live under /assets/ (this site has none of its own there).
-const CHINH = "https://chinh-recovery.vercel.app";
+const NHIP = "https://chinh-recovery.vercel.app";
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -8,13 +8,15 @@ const nextConfig = {
   async redirects() {
     return [
       { source: "/:path*", has: [{ type: "host", value: "duychinhdinh.vercel.app" }], destination: "https://www.duychinhdinh.com/:path*", permanent: true },
+      { source: "/chinh-recovery", destination: "/nhip", permanent: true },
+      { source: "/chinh-recovery/:path+", destination: "/nhip/:path+", permanent: true },
     ];
   },
   async rewrites() {
     return [
-      { source: "/chinh-recovery", destination: `${CHINH}/` },
-      { source: "/chinh-recovery/:path+", destination: `${CHINH}/:path+` },
-      { source: "/assets/:path+", destination: `${CHINH}/assets/:path+` },
+      { source: "/nhip", destination: `${NHIP}/` },
+      { source: "/nhip/:path+", destination: `${NHIP}/:path+` },
+      { source: "/assets/:path+", destination: `${NHIP}/assets/:path+` },
     ];
   },
 };

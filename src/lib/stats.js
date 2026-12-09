@@ -1,8 +1,8 @@
 import { health as example } from "@/content/health";
 
-// CHINH's public summary (chinh-recovery repo, api/stats.js): score, day type, 30 daily scores, and
+// Nhịp's public summary (nhip repo, api/stats.js): score, day type, 30 daily scores, and
 // HRV / resting HR / sleep as 7-day averages only. Refreshed every 15 minutes; until it's switched on
-// (PUBLIC_STATS=on in CHINH's Vercel project), or if it fails, the page keeps the example data.
+// (PUBLIC_STATS=on in Nhịp's Vercel project), or if it fails, the page keeps the example data.
 const STATS_URL = process.env.CHINH_STATS_URL || "https://chinh-recovery.vercel.app/api/stats"; // override for local testing
 const TRENDS = [
   { key: "hrv", label: "HRV", tone: "data" },
