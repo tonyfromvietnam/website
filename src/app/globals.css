@@ -115,5 +115,5 @@ h1, h2, h3 { text-wrap: balance; }
   -webkit-mask: url("/logo.png") center / contain no-repeat; mask: url("/logo.png") center / contain no-repeat;
 }
 
-/* Moving between the homepage and CHINH (same domain) cross-fades instead of flashing */
+/* Moving between the homepage and Nhịp (same domain) cross-fades instead of flashing */
 @view-transition { navigation: auto; }
