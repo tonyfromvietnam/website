@@ -55,7 +55,7 @@ export default function ThemeSwitch({ fallback }) {
     <div ref={box} className="relative">
       <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-haspopup="true"
         aria-label={`Colour theme: ${current.name}`}
-        className="grid h-11 w-11 place-items-center rounded-[4px] border border-edge transition hover:border-mint/60">
+        className="grid h-11 w-11 place-items-center rounded-[6px] border border-edge transition hover:border-mint/60">
         <Swatch t={current} />
       </button>
       {open && (
@@ -63,7 +63,7 @@ export default function ThemeSwitch({ fallback }) {
           className="tile absolute right-0 top-[calc(100%+8px)] z-30 w-48 p-1.5 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.45)]">
           {THEMES.map((t) => (
             <button key={t.id} type="button" role="radio" aria-checked={t.id === theme} onClick={(e) => pick(t.id, e)}
-              className={`flex min-h-11 w-full items-center gap-3 rounded-[4px] px-2.5 text-left text-sm font-medium transition hover:bg-paper/[0.06] ${t.id === theme ? "text-paper" : "text-body"}`}>
+              className={`flex min-h-11 w-full items-center gap-3 rounded-[6px] px-2.5 text-left text-sm font-medium transition hover:bg-paper/[0.06] ${t.id === theme ? "text-paper" : "text-body"}`}>
               <Swatch t={t} />
               <span className="flex-1">{t.name}</span>
               {t.id === theme && <span className="h-1.5 w-1.5 rounded-full bg-mint" aria-hidden="true" />}

@@ -6,9 +6,30 @@ import { site } from "@/content/site";
 const sans = Geist({ subsets: ["latin", "latin-ext", "vietnamese"], variable: "--font-geist" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
 
+const base = "https://www.duychinhdinh.com";
+const title = `${site.name} - ${site.role}`;
+
 export const metadata = {
-  title: site.name ? `${site.name} · ${site.tagline}` : site.tagline,
+  metadataBase: new URL(base),
+  title: { default: title, template: `%s - ${site.shortName}` },
   description: site.intro,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: site.name,
+    title,
+    description: site.intro,
+    locale: "en_GB",
+    images: [{ url: "/logo.png", alt: site.name }],
+  },
+  twitter: {
+    card: "summary",
+    title,
+    description: site.intro,
+    images: ["/logo.png"],
+  },
+  robots: { index: true, follow: true },
 };
 
 // Runs before first paint so a returning visitor never sees the default theme flash

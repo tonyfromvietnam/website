@@ -2,12 +2,14 @@
 export const site = {
   name: "Duy Chinh (Tony) Dinh",
   shortName: "Tony Dinh",
+  role: "CRM Analyst at Pivotal Partners",
+  location: "London, United Kingdom",
   tagline: "Build the bridge you wished you'd had.",
   intro:
-    "CRM analyst in London and Computer Science graduate. I build small, honest tools for the problems I actually have, starting with my own recovery.",
+    "CRM Analyst at Pivotal Partners in London, building data and AI products. Computer Science graduate. I build small, honest tools for the problems I actually have, starting with my own recovery.",
   // Colour theme visitors see first: "sand" | "linen" | "espresso" | "night" (they can switch in the header)
   theme: "sand",
-  oneLiner:"CRM analyst · CS graduate · London. I build tools for my own problems.",
+  oneLiner: "I build data and AI products, starting with small, honest tools for the problems I actually have.",
   links: [{ label: "GitHub", href: "https://github.com/tonyfromvietnam" }],
   contact: "https://github.com/tonyfromvietnam", // swap for email or LinkedIn
 };
@@ -65,7 +67,7 @@ export const projects = [
       { title: "Score", text: "Sleep 35% · HRV & RHR 35% · Soreness 20% · Energy 10%, against my own rolling baselines." },
       { title: "Direct", text: "Every direction says what to do and the number behind it, then the day's plan rewrites itself." },
     ],
-    privacy: "Health data never leaves the phone. No server, no account.",
+    privacy: "Health data syncs to my own private database when I sign in. This public page shows only a summary.",
     // Illustrative numbers for the preview card, not live data
     preview: { score: 82, day: "High Output Day", metrics: [
       { label: "HRV", value: "78", unit: "ms", tone: "data" },

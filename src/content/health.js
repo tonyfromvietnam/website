@@ -1,5 +1,6 @@
-// A snapshot from CHINH. The app keeps health data on the phone, so this file is
-// updated by hand (or by a Shortcut export) rather than read live.
+// A snapshot from CHINH, used when the live summary is unavailable. The app
+// syncs to a private database when signed in; this public file holds example
+// numbers only, updated by hand.
 // example: true labels everything on the page as example data.
 export const health = {
   example: true,

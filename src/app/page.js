@@ -16,16 +16,31 @@ const Eyebrow = ({ children, className = "text-muted", ...rest }) => (
 );
 const TONE = { data: "text-data", amber: "text-amber" };
 const STROKE = { data: "var(--color-data)", amber: "var(--color-amber)" };
-const primary = "inline-flex min-h-11 items-center gap-2 rounded-[4px] bg-mint px-5 font-semibold text-mint-deep shadow-[0_8px_24px_-10px_var(--color-mint)] transition hover:-translate-y-px hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint";
-const secondary = "inline-flex min-h-11 items-center rounded-[4px] border border-edge bg-paper/[0.03] px-5 font-semibold text-paper transition hover:-translate-y-px hover:border-mint/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint";
+const primary = "inline-flex min-h-11 items-center gap-2 rounded-[6px] bg-mint px-5 font-semibold text-mint-deep shadow-[0_6px_18px_-10px_var(--color-mint)] transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint";
+const secondary = "inline-flex min-h-11 items-center gap-2 rounded-[6px] border border-edge bg-paper/[0.03] px-5 font-semibold text-paper transition hover:border-mint/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint";
 
-// One bento tile: reveal on scroll, cursor spotlight, border beam and tilt on hover, staggered by grid position
+// One bento tile: a quiet card that fades in on scroll, staggered by grid position
 function Tile({ className = "", delay = 0, children, as: Tag = "div", ...rest }) {
   return (
-    <Tag data-reveal data-spot style={{ "--delay": `${delay * 70}ms` }}
+    <Tag data-reveal style={{ "--delay": `${delay * 60}ms` }}
       className={`tile overflow-hidden ${className}`} {...rest}>
       {children}
     </Tag>
+  );
+}
+
+// Section heading used by Built, Recently and TikTok so the page reads in even chapters
+function SectionHeading({ id, title, note, children }) {
+  return (
+    <div id={id} data-reveal className="col-span-2 scroll-mt-24 lg:col-span-12">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-3">
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <h2 className="font-display text-2xl font-bold tracking-[-0.03em] text-paper sm:text-3xl">{title}</h2>
+          {note && <p className="font-mono text-xs text-muted">{note}</p>}
+        </div>
+        {children}
+      </div>
+    </div>
   );
 }
 
@@ -40,6 +55,7 @@ const ICONS = {
   direct: <><path d="M5 12h13M13 6l6 6-6 6" /></>,
   heart: <><path d="M12 20s-7.5-4.6-7.5-10A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7.5 3c0 5.4-7.5 10-7.5 10z" /></>,
   reply: <><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z" /></>,
+  lock: <><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></>,
   out: <><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></>,
 };
 const Icon = ({ name, className = "h-5 w-5" }) => (
@@ -98,11 +114,11 @@ function Bars({ values, tone }) {
   );
 }
 
-const SocialLinks =({ className = "" }) => (
+const SocialLinks = ({ className = "" }) => (
   <ul className={`flex flex-wrap gap-2 ${className}`}>
     {socials.filter((s) => s.href).map((s) => (
       <li key={s.platform}>
-        <a href={s.href} aria-label={s.label} className="grid h-11 w-11 place-items-center rounded-[4px] border border-edge bg-paper/[0.03] text-paper transition hover:-translate-y-0.5 hover:border-mint/60 hover:text-mint">
+        <a href={s.href} aria-label={s.label} className="grid h-11 w-11 place-items-center rounded-[6px] border border-edge bg-paper/[0.03] text-paper transition hover:border-mint/60 hover:text-mint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint">
           <Icon name={s.platform} />
         </a>
       </li>
@@ -133,6 +149,13 @@ function ThreadsCard({ post, delay }) {
   );
 }
 
+const NAV = [
+  { label: "Built", href: "#work" },
+  { label: "Recently", href: "#recent" },
+  { label: "TikTok", href: "#tiktok" },
+  { label: "CHINH app", href: "/chinh-recovery" },
+];
+
 export default async function Home() {
   const brand = site.shortName || site.name || "Build the bridge";
   const [p] = projects;
@@ -146,38 +169,38 @@ export default async function Home() {
   const [video] = pinned.length ? pinned : await latestYouTube(youtubeChannelId);
   const tiktoks = await tiktokCards(media.tiktok.filter((v) => v.id), profile.tiktok);
   const steps = [["sync", p.steps[0]], ["score", p.steps[1]], ["direct", p.steps[2]]];
+  const tiktokHref = socials.find((s) => s.platform === "tiktok")?.href;
 
   return (
     <div className="relative min-h-screen overflow-x-clip">
       <DotGrid />
       <Effects />
       <Ribbon active="home" name={brand}>
-        <a href="#work" className="hidden min-h-11 items-center text-muted hover:text-paper lg:inline-flex">Built</a>
-        <a href="#recent" className="hidden min-h-11 items-center text-muted hover:text-paper lg:inline-flex">Recently</a>
+        {NAV.slice(0, 3).map((n) => (
+          <a key={n.href} href={n.href} className="hidden min-h-11 items-center text-muted hover:text-paper lg:inline-flex">{n.label}</a>
+        ))}
         <ThemeSwitch fallback={site.theme || "sand"} />
-        <a href={site.contact} className="hidden min-h-11 items-center rounded-[4px] bg-paper px-4 font-semibold text-night transition hover:bg-mint sm:inline-flex">Connect</a>
+        <a href="#connect" className="hidden min-h-11 items-center rounded-[6px] bg-paper px-4 font-semibold text-night transition hover:bg-mint sm:inline-flex">Connect</a>
       </Ribbon>
 
       <main id="top" className="gutter mx-auto max-w-6xl py-8 sm:py-12">
         <div className="grid grid-flow-dense grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-12">
 
-          {/* Intro */}
+          {/* Intro: who he is, what he does, then the slogan as a quiet accent */}
           <Tile className="relative flex flex-col justify-between gap-10 p-7 col-span-2 sm:p-10 lg:col-span-8 lg:row-span-2">
-            <div className="flex items-center gap-2">
-              <span className="relative flex h-2.5 w-2.5" aria-hidden="true"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-mint/70" /><span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-mint" /></span>
-              <Eyebrow className="text-mint" data-scramble="">{site.name}</Eyebrow>
-            </div>
             <div>
-              <h1 className="max-w-2xl font-display text-[44px] font-bold leading-[1] tracking-[-0.045em] text-paper sm:text-6xl lg:text-[76px]" aria-label={site.tagline}>
-                {site.tagline.split(" ").map((w, i, all) => (
-                  <span key={i} aria-hidden="true" className={`word ${i === all.length - 1 ? "text-mint" : ""}`} style={{ "--i": i }}>{w}{i < all.length - 1 ? " " : ""}</span>
-                ))}
+              <Eyebrow className="text-mint">{site.location}</Eyebrow>
+              <h1 className="mt-4 max-w-2xl font-display text-[40px] font-bold leading-[1.02] tracking-[-0.04em] text-paper sm:text-6xl lg:text-[64px]">
+                {site.name}
               </h1>
-              <p className="mt-5 max-w-lg text-lg text-body">{site.oneLiner}</p>
+              <p className="mt-4 text-xl font-semibold text-mint sm:text-2xl">{site.role}</p>
+              <p className="mt-4 max-w-lg text-lg leading-relaxed text-body">{site.oneLiner}</p>
+              <p className="mt-7 border-l-2 border-mint pl-4 font-display text-lg font-semibold text-paper">{site.tagline}</p>
             </div>
             <div className="flex flex-wrap items-center gap-3">
               <a href="#work" className={primary}>See what I've built</a>
-              <SocialLinks />
+              <a href={site.contact} className={secondary}><Icon name="github" className="h-5 w-5" />GitHub</a>
+              <SocialLinks className="sm:ml-2" />
             </div>
           </Tile>
 
@@ -186,6 +209,9 @@ export default async function Home() {
             <Eyebrow>{example ? "Recovery · example" : `Recovery · ${updatedLabel}`}</Eyebrow>
             <Ring score={today.score} />
             <span className="rounded-[3px] border border-mint/30 bg-mint/[0.06] px-2.5 py-1 font-mono text-xs uppercase tracking-[0.1em] text-mint">{today.day}</span>
+            <a href={p.href} className="inline-flex items-center gap-1.5 text-sm font-semibold text-mint hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint">
+              Open the CHINH app<Icon name="direct" className="h-4 w-4" />
+            </a>
           </Tile>
 
           {/* Vitals */}
@@ -205,7 +231,7 @@ export default async function Home() {
                 </div>
                 <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
                   {m.key === "rhr" ? `Beating at ${Math.round(now)} bpm` : "7 days"}
-                  {m.change != null && m.change !== 0 ? ` · ${m.change > 0 ? "+" : "−"}${Math.abs(m.change)} vs last week` : ""}
+                  {m.change != null && m.change !== 0 ? ` · ${m.change > 0 ? "+" : "-"}${Math.abs(m.change)} vs last week` : ""}
                 </p>
               </Tile>
             );
@@ -215,30 +241,40 @@ export default async function Home() {
             <div className="mt-4"><Clock /></div>
           </Tile>
 
-          {/* Build */}
-          <Tile as="article" id="work" delay={0} className="flex scroll-mt-24 flex-col gap-7 p-7 col-span-2 sm:p-8 lg:col-span-7">
+          {/* Built */}
+          <SectionHeading id="work" title="Built" note="Projects in the open" />
+          <Tile as="article" delay={0} className="flex flex-col gap-7 p-7 col-span-2 sm:p-8 lg:col-span-7">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
-                <Eyebrow className="text-mint">Built · {p.kicker}</Eyebrow>
-                <h2 className="mt-2 font-display text-6xl font-extrabold tracking-[-0.04em] text-paper">{p.name}</h2>
+                <Eyebrow className="text-mint">{p.kicker}</Eyebrow>
+                <h3 className="mt-2 font-display text-5xl font-extrabold tracking-[-0.04em] text-paper sm:text-6xl">{p.name}</h3>
               </div>
               <ul className="flex flex-wrap gap-2 sm:max-w-[16rem] sm:justify-end">
                 {p.stack.map((t) => <li key={t} className="rounded-[3px] border border-data/25 px-2.5 py-1 font-mono text-xs text-data">{t}</li>)}
               </ul>
             </div>
-            <ol className="grid grid-cols-3 gap-3">
+            <p className="max-w-xl text-[15px] leading-relaxed text-body">{p.summary}</p>
+            <ol className="grid gap-3 sm:grid-cols-3">
               {steps.map(([icon, s], i) => (
-                <li key={s.title} title={s.text} className="flex flex-col items-center gap-2 rounded-[4px] border border-edge bg-cell px-3 py-5 text-center">
-                  <span className="grid h-11 w-11 place-items-center rounded-full bg-mint/10 text-mint"><Icon name={icon} className="h-5 w-5" /></span>
-                  <span className="font-mono text-[11px] text-muted">0{i + 1}</span>
-                  <span className="font-display text-sm font-bold text-paper sm:text-base">{s.title}</span>
+                <li key={s.title} className="rounded-[6px] border border-edge bg-cell p-4">
+                  <div className="flex items-center justify-between">
+                    <span className="grid h-10 w-10 place-items-center rounded-full bg-mint/10 text-mint"><Icon name={icon} className="h-5 w-5" /></span>
+                    <span className="font-mono text-[11px] text-muted">0{i + 1}</span>
+                  </div>
+                  <h4 className="mt-3 font-display text-base font-bold text-paper">{s.title}</h4>
+                  <p className="mt-1.5 text-sm leading-relaxed text-body">{s.text}</p>
                 </li>
               ))}
             </ol>
-            <div className="mt-auto flex flex-wrap items-center gap-3">
-              <a href={p.href} className={primary}>Open the app</a>
-              <a href={p.repo} className={secondary}>See how it's built</a>
-              <span className="font-mono text-[11px] text-muted">{p.privacy}</span>
+            <div className="mt-auto">
+              <div className="flex flex-wrap items-center gap-3">
+                <a href={p.href} className={primary}>Open the app</a>
+                <a href={p.repo} className={secondary}><Icon name="github" className="h-5 w-5" />View the code</a>
+              </div>
+              <p className="mt-4 flex max-w-xl items-start gap-2 text-sm leading-relaxed text-muted">
+                <Icon name="lock" className="mt-0.5 h-4 w-4 shrink-0 text-mint" />
+                <span>{p.privacy}</span>
+              </p>
             </div>
           </Tile>
 
@@ -260,9 +296,10 @@ export default async function Home() {
             <p className="mt-auto pt-5 font-mono text-[11px] text-muted">{example ? "Example data" : `Live · updated ${updatedLabel}`} · via CHINH</p>
           </Tile>
 
-          {/* YouTube */}
+          {/* Recently */}
+          <SectionHeading id="recent" title="Recently" note="Video and posts" />
           {video && (
-            <Tile id="recent" delay={0} className="scroll-mt-24 col-span-2 lg:col-span-8 lg:row-span-2 lg:flex">
+            <Tile delay={0} className="col-span-2 lg:col-span-8 lg:row-span-2 lg:flex">
               <YouTubePlayer id={video.id} title={video.title} channel={`@${profile.youtube}`} />
             </Tile>
           )}
@@ -273,19 +310,19 @@ export default async function Home() {
           ))}
 
           {/* TikTok: a header strip, then a swipeable row on phones and four up on desktop */}
-          <section aria-label="TikTok" className="col-span-2 lg:col-span-12">
-            <div className="mb-3 flex items-center justify-between gap-3 sm:mb-4" data-reveal>
-              <div className="flex items-baseline gap-3">
-                <h2 className="font-display text-2xl font-bold tracking-[-0.03em] text-paper">TikTok</h2>
+          <section id="tiktok" aria-label="TikTok" className="col-span-2 scroll-mt-24 lg:col-span-12">
+            <div className="mb-3 flex items-center justify-between gap-3 border-b border-line pb-3 sm:mb-4" data-reveal>
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <h2 className="font-display text-2xl font-bold tracking-[-0.03em] text-paper sm:text-3xl">TikTok</h2>
                 <span className="font-mono text-xs text-muted">@{profile.tiktok}</span>
               </div>
-              {socials.find((s) => s.platform === "tiktok")?.href && (
-                <a href={socials.find((s) => s.platform === "tiktok").href} className={`${secondary} min-h-10 px-4 text-sm`}>Follow</a>
+              {tiktokHref && (
+                <a href={tiktokHref} className={`${secondary} min-h-10 px-4 text-sm`}>Follow</a>
               )}
             </div>
             <ul className="-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-3 overflow-x-auto px-6 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-4 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0">
               {tiktoks.map((v, i) => (
-                <li key={v.id} data-reveal className="w-[64%] shrink-0 snap-start sm:w-auto" style={{ "--delay": `${i * 70}ms` }}>
+                <li key={v.id} data-reveal className="w-[64%] shrink-0 snap-start sm:w-auto" style={{ "--delay": `${i * 60}ms` }}>
                   <TikTokPlayer item={v} handle={profile.tiktok} index={i + 1} />
                 </li>
               ))}
@@ -294,13 +331,55 @@ export default async function Home() {
         </div>
       </main>
 
-      <footer className="border-t border-line">
-        <div className="gutter mx-auto flex max-w-6xl flex-col gap-6 py-14 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="font-display text-2xl font-bold text-paper sm:text-[26px]">{site.tagline}</p>
-            <SocialLinks className="mt-5" />
+      <footer id="connect" className="scroll-mt-24 border-t border-line">
+        <div className="gutter mx-auto max-w-6xl py-12 sm:py-14">
+          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <p className="font-display text-xl font-bold text-paper">{site.name}</p>
+              <p className="mt-1.5 text-sm font-semibold text-mint">{site.role}</p>
+              <p className="mt-3 max-w-sm text-sm leading-relaxed text-body">{site.tagline}</p>
+              <SocialLinks className="mt-5" />
+            </div>
+            <nav aria-label="Footer" className="lg:col-span-3">
+              <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">Explore</h3>
+              <ul className="mt-4 space-y-2.5">
+                {NAV.map((n) => (
+                  <li key={n.href}>
+                    <a href={n.href} className="inline-flex min-h-6 items-center text-sm font-medium text-body transition hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint">{n.label}</a>
+                  </li>
+                ))}
+                <li>
+                  <a href="#top" className="inline-flex min-h-6 items-center text-sm font-medium text-body transition hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint">Back to top</a>
+                </li>
+              </ul>
+            </nav>
+            <div className="lg:col-span-4">
+              <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">Connect</h3>
+              <p className="mt-4 max-w-xs text-sm leading-relaxed text-body">
+                Code and projects live on GitHub. Short videos and posts are on YouTube, TikTok and Threads.
+              </p>
+              <ul className="mt-4 space-y-2.5">
+                {site.links.map((l) => (
+                  <li key={l.href}>
+                    <a href={l.href} className="inline-flex min-h-6 items-center gap-1.5 text-sm font-semibold text-paper transition hover:text-mint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint">
+                      {l.label}<Icon name="out" className="h-3.5 w-3.5" />
+                    </a>
+                  </li>
+                ))}
+                {socials.filter((s) => s.href && s.platform !== "github").map((s) => (
+                  <li key={s.platform}>
+                    <a href={s.href} className="inline-flex min-h-6 items-center gap-1.5 text-sm font-medium text-body transition hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint">
+                      {s.label}<Icon name="out" className="h-3.5 w-3.5" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-          <p className="font-mono text-xs text-muted">© {new Date().getFullYear()} {brand} · London</p>
+          <div className="mt-12 flex flex-col gap-2 border-t border-line pt-6 font-mono text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+            <p>© {new Date().getFullYear()} {brand} · {site.location}</p>
+            <p>Built with Next.js and Tailwind CSS</p>
+          </div>
         </div>
       </footer>
     </div>
